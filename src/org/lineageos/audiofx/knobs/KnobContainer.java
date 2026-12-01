@@ -23,9 +23,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.lineageos.audiofx.Constants;
 import org.lineageos.audiofx.R;
 import org.lineageos.audiofx.activity.MasterConfigControl;
 import org.lineageos.audiofx.activity.StateCallbacks;
+import org.lineageos.audiofx.backends.EffectsFactory;
 
 public class KnobContainer extends LinearLayout
         implements StateCallbacks.DeviceChangedCallback {
@@ -255,9 +257,11 @@ public class KnobContainer extends LinearLayout
             return;
         }
         final boolean speaker = device.getType() == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER;
+        final boolean enabled = !speaker
+                || EffectsFactory.getBrand() == Constants.EFFECT_TYPE_DOLBY;
 
-        mKnobCommander.updateBassKnob(mBassKnob, !speaker);
-        mKnobCommander.updateVirtualizerKnob(mVirtualizerKnob, !speaker);
+        mKnobCommander.updateBassKnob(mBassKnob, enabled);
+        mKnobCommander.updateVirtualizerKnob(mVirtualizerKnob, enabled);
         setKnobVisible(KnobCommander.KNOB_VIRTUALIZER, true);
     }
 
