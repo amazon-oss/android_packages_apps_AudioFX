@@ -114,6 +114,10 @@ public class ControlsFragment extends AudioFxBaseFragment {
         mKnobContainer = view.findViewById(R.id.knob_container);
         mReverbSwitch = view.findViewById(R.id.reverb_switch);
 
+        if (!mConfig.hasReverb()) {
+            view.findViewById(R.id.reverb_container).setVisibility(View.GONE);
+        }
+
         updateFragmentBackgroundColors(getCurrentBackgroundColor());
 
         if (mReverbSwitch != null) {
